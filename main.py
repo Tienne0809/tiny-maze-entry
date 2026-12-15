@@ -1,7 +1,7 @@
 import glob
-for f in glob.glob('in*/*'):
- w=open(f'output/{f[6:-2]}out','w')
+for f in glob.glob('inp*/*'):
+ o=open('out'+f[2:-2]+'out','w')
  for l in open(f):
-  c,g=l.split();c=int(c);o=sum(1<<i+i//c for i,x in enumerate(g)if x!='#');s,e=map(g.find,'SE');q,e=1<<s+s//c,1<<e+e//c;t=0
-  while q and~q&e:q=(q<<1|q>>1|q<<c+1|q>>c+1)&o;o-=q;t+=1
-  print(t*(q&e>0)or-1,file=w)
+  w,g=l.split();w=int(w);a={i+i//w for i,c in enumerate(g)if'#'<c};s,e=map(g.find,'SE');q={s+s//w};n=0
+  while q and e+e//w not in q:a-=q;q={x+d for x in q for d in(1,-1,-~w,~w)}&a;n+=1
+  print(q and n or-1,file=o)
