@@ -1,11 +1,8 @@
-import glob;o=open
-def f(s,t=None):
- a=s.read().split();i=1
- while a[i:i+1]:
-  r,c=map(int,a[i:(i:=i+2)]);c+=1;g='#'.join(a[i:i+r])+'#'*c;i+=r
-  s,e=map(g.find,'SE');d=[0]*len(g);q=[s]
-  for x in q:
-   for y in x-1,x+1,x-c,x+c:
-    if g[y]!='#'and d[y]<1:d[y]=d[x]+1;q+=y,
-  print(d[e]or-1,file=t)
-[f(o(x),o(f'/output/{x[7:-3]}.out','w'))for x in glob.glob('/input/*.in')]or f(o(0))
+import glob,re
+f=glob.glob('input/*')[0];o=open(f'output/{f[6:-2]}out','w')
+for C,g in re.findall(r'\d+ (\d+)(\D+)',open(f).read()):
+ C=int(C);g='#'*C+g+'#'*C;d={g.find('S'):0};q=[*d]
+ for p in q:
+  for n in p+C+1,p-C-1,p+1,p-1:
+   if(n in d)<(g[n]>'#'):q+=n,;d[n]=d[p]+1
+ print(d.get(g.find('E'),-1),file=o)
