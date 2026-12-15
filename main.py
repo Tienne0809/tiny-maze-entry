@@ -1,5 +1,10 @@
-import glob,re as r;f,=glob.glob('input/*');o=open('output/'+f[6:-2]+'out','w')
-for c,g in r.findall(r'(\d+)\D([SE#.]+)',open(f).read()):
- g,t=r.sub(p:='.'*int(c),r'\g<0>#',g),0
- while'E'in g and t<99:g=r.sub(f'[E.](?:(?=S|{p}S)|(?<=S.)|(?<=S{p}.))','S',g);t+=1
- print(-1if'E'in g else t,file=o)
+import sys,glob
+for x in glob.glob('/input/*.in')or[0]:
+ t=iter(open(x or 0).read().split()[1:])
+ if x:sys.stdout=open(f'/output/{x.split("/")[-1][:-3]}.out','w')
+ for r in t:
+  c=int(next(t))+1;g='#'.join(map(next,[t]*int(r)))+'#'*c;e,q=map(g.find,'ES');q={q};k=-1
+  for d in range(len(g)):
+   if e in q:k=d;break
+   q={x+d for x in q for d in(1,-1,c,-c)if g[x+d]>'#'}
+  print(k)
