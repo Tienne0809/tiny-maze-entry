@@ -1,8 +1,7 @@
-import glob,re
-f=glob.glob('input/*')[0];o=open(f'output/{f[6:-2]}out','w')
-for C,g in re.findall(r'\d+ (\d+)(\D+)',open(f).read()):
- C=int(C);g='#'*C+g+'#'*C;d={g.find('S'):0};q=[*d]
- for p in q:
-  for n in p+C+1,p-C-1,p+1,p-1:
-   if(n in d)<(g[n]>'#'):q+=n,;d[n]=d[p]+1
- print(d.get(g.find('E'),-1),file=o)
+import glob
+for f in glob.glob('in*/*'):
+ w=open(f'output/{f[6:-2]}out','w')
+ for l in open(f):
+  c,g=l.split();c=int(c);o=sum(1<<i+i//c for i,x in enumerate(g)if x!='#');s,e=map(g.find,'SE');q,e=1<<s+s//c,1<<e+e//c;t=0
+  while q and~q&e:q=(q<<1|q>>1|q<<c+1|q>>c+1)&o;o-=q;t+=1
+  print(t*(q&e>0)or-1,file=w)
